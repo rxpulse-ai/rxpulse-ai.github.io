@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthcare AI Integration & Data Safety | RxPulse AI</title>
+<meta name="description" content="How RxPulse AI integrates with pharmacy and hospital software: assess, connect, validate, deploy. Local or cloud data, audit trails, pharmacist review.">
+<link rel="canonical" href="https://rxpulse-ai.github.io/architecture/">
+<link rel="alternate" hreflang="en" href="https://rxpulse-ai.github.io/architecture/">
+<link rel="alternate" hreflang="x-default" href="https://rxpulse-ai.github.io/architecture/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="author" content="Aalia Nosheen">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="theme-color" content="#F8FAFC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RxPulse AI">
+<meta property="og:title" content="Healthcare AI Integration & Data Safety | RxPulse AI">
+<meta property="og:description" content="How RxPulse AI integrates with pharmacy and hospital software: assess, connect, validate, deploy. Local or cloud data, audit trails, pharmacist review.">
+<meta property="og:url" content="https://rxpulse-ai.github.io/architecture/">
+<meta property="og:image" content="https://rxpulse-ai.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Healthcare AI Integration & Data Safety | RxPulse AI">
+<meta name="twitter:description" content="How RxPulse AI integrates with pharmacy and hospital software: assess, connect, validate, deploy. Local or cloud data, audit trails, pharmacist review.">
+<meta name="twitter:image" content="https://rxpulse-ai.github.io/og-image.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600..800&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://rxpulse-ai.github.io/#organization",
+      "name": "RxPulse AI",
+      "email": "contact.rxpulseai@gmail.com",
+      "url": "https://rxpulse-ai.github.io/",
+      "logo": "https://rxpulse-ai.github.io/favicon.svg",
+      "description": "RxPulse AI is a healthcare AI consultancy and pharmacy digitalization systems studio serving hospitals, pharmacy chains, community pharmacies, pharmaceutical distributors and health-tech companies in Pakistan, the United States, the United Kingdom, the Middle East and worldwide. It provides AI consulting, AI automation and AI integration: multi-store stock interchange, expiry control and demand forecasting, pharmacy document reading (OCR + LLM) and custom healthcare AI systems, built on clinical pharmacy operations experience.",
+      "knowsAbout": [
+        "Pharmacy inventory management",
+        "Multi-store stock transfer",
+        "FEFO (first-expiry, first-out)",
+        "Drug expiry management",
+        "Pharmaceutical demand forecasting",
+        "Optical character recognition",
+        "Large language models",
+        "Healthcare AI integration",
+        "Clinical pharmacy",
+        "Hospital pharmacy warehouse operations",
+        "AI consulting",
+        "AI automation",
+        "Healthcare automation",
+        "Pharmacy automation",
+        "Pharmacy management software"
+      ],
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Pakistan"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        },
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "Place",
+          "name": "Middle East"
+        },
+        {
+          "@type": "Place",
+          "name": "Worldwide (remote)"
+        }
+      ],
+      "foundingLocation": {
+        "@type": "Country",
+        "name": "Pakistan"
+      },
+      "founder": {
+        "@id": "https://rxpulse-ai.github.io/#founder"
+      },
+      "slogan": "See every shelf. Catch every expiry. Read every invoice.",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "contact.rxpulseai@gmail.com",
+        "areaServed": [
+          "PK",
+          "US",
+          "GB",
+          "AE",
+          "SA",
+          "QA"
+        ],
+        "availableLanguage": [
+          "English",
+          "Urdu"
+        ],
+        "url": "https://rxpulse-ai.github.io/contact/"
+      }
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://rxpulse-ai.github.io/#service",
+      "name": "RxPulse AI — Healthcare AI Consulting, Automation & Pharmacy Digitalization",
+      "url": "https://rxpulse-ai.github.io/",
+      "image": "https://rxpulse-ai.github.io/og-image.png",
+      "parentOrganization": {
+        "@id": "https://rxpulse-ai.github.io/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Pakistan"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        },
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "Place",
+          "name": "Middle East"
+        },
+        {
+          "@type": "Place",
+          "name": "Worldwide (remote)"
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "PK"
+      },
+      "serviceType": [
+        "Multi-store pharmacy stock interchange system",
+        "Expiry control and demand forecasting AI",
+        "Pharmacy and medical document reader (OCR + LLM)",
+        "Custom AI integration for healthcare systems",
+        "Connected care and digital health portals",
+        "Healthcare AI consulting",
+        "AI automation for pharmacies"
+      ],
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Hospitals, pharmacy chains, community pharmacies, pharmaceutical distributors, clinics and health-tech companies"
+      },
+      "founder": {
+        "@id": "https://rxpulse-ai.github.io/#founder"
+      },
+      "priceRange": "Free scoping call; fixed quote per project",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Pharmacy and healthcare AI services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Multi-store pharmacy stock interchange",
+              "url": "https://rxpulse-ai.github.io/solutions/#stock-interchange"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Expiry control and demand forecasting AI",
+              "url": "https://rxpulse-ai.github.io/solutions/#expiry-forecasting"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Pharmacy invoice and prescription reader (OCR + AI)",
+              "url": "https://rxpulse-ai.github.io/solutions/#document-reader"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Custom AI integration for healthcare systems",
+              "url": "https://rxpulse-ai.github.io/solutions/#healthcare-ai"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Connected care and digital health portals",
+              "url": "https://rxpulse-ai.github.io/solutions/#connected-care"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://rxpulse-ai.github.io/architecture/#webpage",
+      "url": "https://rxpulse-ai.github.io/architecture/",
+      "name": "Healthcare AI Integration & Data Safety | RxPulse AI",
+      "description": "How RxPulse AI integrates with pharmacy and hospital software: assess, connect, validate, deploy. Local or cloud data, audit trails, pharmacist review.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://rxpulse-ai.github.io/#website",
+        "name": "RxPulse AI",
+        "url": "https://rxpulse-ai.github.io/"
+      },
+      "about": {
+        "@id": "https://rxpulse-ai.github.io/#organization"
+      },
+      "author": {
+        "@id": "https://rxpulse-ai.github.io/#founder"
+      },
+      "dateModified": "2026-12-03",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://rxpulse-ai.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Safety & Architecture",
+          "item": "https://rxpulse-ai.github.io/architecture/"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://rxpulse-ai.github.io/#founder",
+      "name": "Aalia Nosheen",
+      "jobTitle": "Clinical & Operations Pharmacist | Healthcare AI Builder",
+      "description": "Founder of RxPulse AI. Clinical and operations pharmacist, formerly Warehouse Principal Pharmacist at Shifa International Hospital, Islamabad, and Community Pharmacist in the Hepatitis Control Program at Pakistan Kidney & Liver Institute (PKLI), Lahore. Builds AI systems for pharmacy inventory, expiry control and document automation.",
+      "knowsAbout": [
+        "Clinical pharmacy",
+        "Hospital pharmacy warehouse management",
+        "Pharmacy inventory management",
+        "Drug expiry management",
+        "Public health programs",
+        "Python",
+        "Machine learning",
+        "AI automation"
+      ],
+      "worksFor": {
+        "@id": "https://rxpulse-ai.github.io/#organization"
+      },
+      "url": "https://rxpulse-ai.github.io/about/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can RxPulse AI run without sending data to the cloud?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. In a local deployment, the database, application and AI models run on a server inside your pharmacy or hospital network. Nothing leaves your premises unless you choose to enable backups or updates. This suits hospitals with strict data rules or sites with unreliable internet, at the cost of managing local hardware."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is pharmacist-in-the-loop verification?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pharmacist-in-the-loop verification means AI can draft, suggest and flag, but a licensed pharmacist approves any action that changes a patient record or stock record. The system routes low-confidence results to a named reviewer, records who approved what and when, and never dispenses, posts or deletes on its own."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a typical integration take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most single-site projects move from assessment to a supervised live pilot in four to eight weeks. Multi-branch rollouts take longer because data from each site is mapped and validated first. Timelines depend mainly on the quality of existing stock data and how easily your current software can be connected."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../" aria-label="RxPulse AI home"><svg viewBox="0 0 34 34" aria-hidden="true" focusable="false"><rect width="34" height="34" rx="10" fill="#0F766E"/><path d="M5 18.5h6.5l2.2-6 3.6 11.5 3.2-9.5 1.8 4h6.7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>RxPulse <b>AI</b></span></a>
+    <nav class="nav-links" aria-label="Main">
+      <ul>
+<li><a href="../">Home</a></li>
+<li><a href="../solutions/">Solutions</a></li>
+<li><a href="../industries/">Industries</a></li>
+<li><a href="../architecture/" aria-current="page">Safety & Architecture</a></li>
+<li><a href="../about/">About</a></li>
+<li><a href="../contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary btn--sm nav-cta" href="../contact/">Book a consultation</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  </div>
+</header>
+<div class="drawer" id="mobile-menu" aria-hidden="true">
+  <div class="drawer__scrim"></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Site menu">
+    <div class="drawer__top">
+      <a class="brand" href="../"><svg viewBox="0 0 34 34" aria-hidden="true" focusable="false"><rect width="34" height="34" rx="10" fill="#0F766E"/><path d="M5 18.5h6.5l2.2-6 3.6 11.5 3.2-9.5 1.8 4h6.7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>RxPulse <b>AI</b></span></a>
+      <button class="menu-btn" type="button" aria-label="Close menu" data-menu-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <nav aria-label="Mobile">
+      <ul>
+<li><a href="../">Home</a></li>
+<li><a href="../solutions/">Solutions</a></li>
+<li><a href="../industries/">Industries</a></li>
+<li><a href="../architecture/" aria-current="page">Safety & Architecture</a></li>
+<li><a href="../about/">About</a></li>
+<li><a href="../contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary" href="../contact/">Book a consultation</a>
+  </div>
+</div>
+<main id="main">
+<section class="page-hero">
+  <svg class="pulse-line pulse-line--small" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 50 H900 L918 50 L932 18 L950 74 L966 8 L984 60 L996 50 H1440"/>
+    <path class="glint" d="M0 50 H900 L918 50 L932 18 L950 74 L966 8 L984 60 L996 50 H1440"/>
+  </svg>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">Safety & Architecture</li></ol></nav>
+    <h1 class="title-reveal">Healthcare AI integration, data privacy and clinical safety</h1>
+    <p class="lede lede-reveal">How RxPulse AI connects to pharmacy and hospital systems, where your data lives, and the checks that keep a pharmacist in control. Ready to start? <a href="../contact/">Book an integration assessment</a>.</p>
+  </div>
+</section>
+<section class="section" aria-labelledby="pipe-t">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="pipe-t">How does RxPulse AI integrate with an existing pharmacy system?</h2>
+      <p class="answer">Integration follows four stages: assess your workflows and data, connect to your current software, validate AI outputs against real records with pharmacists, then deploy in supervised stages. Each stage ends with a written deliverable you approve, so nothing reaches live stock or patient records until it has been proven on your own data.</p>
+    </div>
+    <div class="pipe-track" aria-hidden="true"><span></span></div>
+    <ol class="pipeline">
+      <li>
+        <h3>Assess</h3>
+        <p>We walk your stock flow end to end, from purchase to dispensing.</p>
+        <ul><li>Workflow and pain-point mapping</li><li>Data quality audit of item master and batches</li><li>Risk and privacy review</li></ul>
+        <p class="deliverable">Deliverable: assessment report and scope</p>
+      </li>
+      <li>
+        <h3>Connect</h3>
+        <p>Read-only first. We link to your POS, ERP or hospital system safely.</p>
+        <ul><li>API, database view or file export</li><li>Field mapping and unit normalization</li><li>Encrypted transport, least-privilege accounts</li></ul>
+        <p class="deliverable">Deliverable: data connection sign-off</p>
+      </li>
+      <li>
+        <h3>Validate</h3>
+        <p>AI runs in shadow mode beside your team, with no live effect.</p>
+        <ul><li>Forecasts and extractions checked against reality</li><li>Confidence thresholds tuned with pharmacists</li><li>Edge cases and failure modes documented</li></ul>
+        <p class="deliverable">Deliverable: validation report with accuracy figures</p>
+      </li>
+      <li>
+        <h3>Deploy</h3>
+        <p>Go live one site or one workflow at a time, with approvals switched on.</p>
+        <ul><li>Supervised pilot, then staged rollout</li><li>Staff training and quick-reference guides</li><li>Monitoring, audit review and monthly tuning</li></ul>
+        <p class="deliverable">Deliverable: go-live checklist and support plan</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" aria-labelledby="deploy-t">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="deploy-t">Where is pharmacy data stored: local, hybrid or cloud?</h2>
+      <p class="answer">You choose. A local setup keeps all data and models on your own server. A hybrid setup keeps patient data local and uses the cloud only for de-identified analytics or backups. A private cloud setup runs everything on an isolated server you control. Each option uses encryption, access control and audit logging.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption>Deployment options compared</caption>
+        <thead><tr><th scope="col">Option</th><th scope="col">Where data lives</th><th scope="col">Internet needed</th><th scope="col">Best for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Local (on-premise)</th><td>Your server, inside your network</td><td>No, except optional updates</td><td>Hospitals with strict data rules; sites with unreliable connectivity</td></tr>
+          <tr><th scope="row">Hybrid</th><td>Patient data local; de-identified data in the cloud</td><td>For analytics and multi-site sync</td><td>Pharmacy chains needing cross-branch views</td></tr>
+          <tr><th scope="row">Private cloud</th><td>An isolated server you own or rent</td><td>Yes</td><td>Groups without on-site IT, distributors, multi-city operations</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" aria-labelledby="privacy-t">
+  <div class="wrap split">
+    <div>
+      <h2 id="privacy-t">Which privacy controls are standard?</h2>
+      <p>Every RxPulse AI system ships with these controls switched on. They are not optional extras.</p>
+      <ul class="check-list" style="margin-top:1.5rem">
+        <li>One international standard: HIPAA-level safeguards for every client worldwide, plus the local law where you operate, such as UK GDPR.</li>
+        <li>Data minimization: AI models receive only the fields a task needs, never full patient records.</li>
+        <li>Encryption in transit (TLS) and at rest for databases and backups.</li>
+        <li>Role-based access: store, dispensing and management roles see different data.</li>
+        <li>Strong passwords, optional two-factor login and automatic session time-outs.</li>
+        <li>Immutable audit trail of every view, edit, approval and AI suggestion.</li>
+        <li>Retention rules and secure deletion agreed with you in writing.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What an audit trail entry looks like</h3>
+      <p>Every action is recorded with who, what, when and the AI's confidence at that moment.</p>
+<pre class="terminal" aria-label="Sample audit trail"><span class="d">2026-11-18 09:31:40</span>  <span class="k">APPROVE</span>  TRF-2291
+  user      pharmacist.branch_c  role=pharmacist
+  action    stock_transfer  C &#8594; A  240 units
+  ai_conf   0.94  model=balancer-v3
+  ip        10.0.4.21  session=7f3a&#8230;
+<span class="d">2026-11-18 14:24:55</span>  <span class="k">VERIFY</span>   GRN-5530 line 17
+  user      store.pharmacist  role=pharmacist
+  before    qty=24  (ai_conf <span class="w">0.81</span>)
+  after     qty=240 corrected by reviewer</pre>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="loop-t">
+  <div class="wrap split split--wide-left">
+    <div>
+      <h2 id="loop-t">Pharmacist-in-the-loop verification standards</h2>
+      <p class="answer">Pharmacist-in-the-loop means AI drafts and flags, while a licensed pharmacist approves anything that changes a patient or stock record. RxPulse AI enforces this in software: approvals are mandatory for critical actions, low-confidence outputs are routed to reviewers, and each decision is stored against a named user.</p>
+    </div>
+    <div class="card">
+      <h3>Rules built into every system</h3>
+      <ul>
+        <li>No automatic dispensing, stock posting or deletion by AI.</li>
+        <li>Any extracted field below 0.90 confidence requires human review.</li>
+        <li>Drug name mismatches and look-alike names are always flagged.</li>
+        <li>Clinical suggestions show their source data and reasoning.</li>
+        <li>Reviewers can reject and correct; corrections retrain the model.</li>
+        <li>Emergency override is logged and reviewed weekly.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" aria-labelledby="afaq-t">
+  <div class="wrap">
+    <div class="section-head"><h2 id="afaq-t">Integration and safety questions</h2></div>
+    <div class="faq">
+      <article>
+        <h3>Can RxPulse AI run without sending data to the cloud?</h3>
+        <p>Yes. In a local deployment, the database, application and AI models run on a server inside your pharmacy or hospital network. Nothing leaves your premises unless you choose to enable backups or updates. This suits hospitals with strict data rules or sites with unreliable internet, at the cost of managing local hardware.</p>
+      </article>
+      <article>
+        <h3>What is pharmacist-in-the-loop verification?</h3>
+        <p>Pharmacist-in-the-loop verification means AI can draft, suggest and flag, but a licensed pharmacist approves any action that changes a patient record or stock record. The system routes low-confidence results to a named reviewer, records who approved what and when, and never dispenses, posts or deletes on its own.</p>
+      </article>
+      <article>
+        <h3>How long does a typical integration take?</h3>
+        <p>Most single-site projects move from assessment to a supervised live pilot in four to eight weeks. Multi-branch rollouts take longer because data from each site is mapped and validated first. Timelines depend mainly on the quality of existing stock data and how easily your current software can be connected.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="section section--tight" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2 id="cta-title">Bring one stock problem. Leave with a working plan.</h2>
+        <p>A 45-minute scoping call with a pharmacist who has run hospital warehouses and community dispensing. You get a written assessment of where AI will and will not help.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--light" href="../contact/">Book a consultation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="../"><svg viewBox="0 0 34 34" aria-hidden="true" focusable="false"><rect width="34" height="34" rx="10" fill="#0F766E"/><path d="M5 18.5h6.5l2.2-6 3.6 11.5 3.2-9.5 1.8 4h6.7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>RxPulse <b>AI</b></span></a>
+        <p>RxPulse AI is a pharmacist-led AI consultancy for pharmacies and healthcare businesses in Pakistan and worldwide. Founded by Aalia Nosheen, Clinical &amp; Operations Pharmacist | Healthcare AI Builder.</p>
+      </div>
+      <nav aria-labelledby="f-sol">
+        <h2 id="f-sol">Solutions</h2>
+        <ul>
+          <li><a href="../solutions/#stock-interchange">Multi-store stock interchange</a></li>
+          <li><a href="../solutions/#expiry-forecasting">Expiry control &amp; forecasting</a></li>
+          <li><a href="../solutions/#document-reader">Pharmacy document reader</a></li>
+          <li><a href="../solutions/#healthcare-ai">Healthcare AI integration</a></li>
+          <li><a href="../solutions/#connected-care">Connected care portals</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-co">
+        <h2 id="f-co">Company</h2>
+        <ul>
+          <li><a href="../industries/">Industries we serve</a></li>
+          <li><a href="../about/">About RxPulse AI</a></li>
+          <li><a href="../architecture/">Integration, privacy &amp; safety</a></li>
+          <li><a href="../contact/">Request a consultation</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:contact.rxpulseai@gmail.com">contact.rxpulseai@gmail.com</a></li>
+          <li><a href="../contact/">Send a consultation request</a></li>
+          <li class="muted">Serving Pakistan, the US, the UK, the Middle East and clients worldwide</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>&copy; <span data-year>2026</span> RxPulse AI. All rights reserved.</span>
+      <span>Updated <time datetime="2026-12-03">November 2026</time>. AI outputs shown are illustrative; clinical decisions stay with licensed professionals.</span>
+    </div>
+  </div>
+</footer>
+<script src="../main.js" defer></script>
+<script src="../chatbot.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# RxPulse AI
+
+> RxPulse AI is a pharmacist-led AI consultancy and pharmacy automation studio. It builds AI systems for multi-store pharmacy stock interchange, expiry control and demand forecasting (FEFO), prescription and supplier invoice reading (OCR + LLM), healthcare workflow automation and connected care portals, for pharmacies, hospitals, pharmaceutical distributors, clinics and health-tech companies in Pakistan, the United States, the United Kingdom, the Middle East and worldwide.
+
+Founder: Aalia Nosheen, Clinical & Operations Pharmacist | Healthcare AI Builder. Former Warehouse Principal Pharmacist at Shifa International Hospital, Islamabad, and Community Pharmacist in the Hepatitis Control Program at Pakistan Kidney & Liver Institute (PKLI), Lahore.
+
+Key facts:
+- Every system keeps a licensed pharmacist in the loop: AI drafts and flags, pharmacists approve.
+- Privacy: HIPAA-level safeguards applied to every client worldwide as an international baseline, plus local law (e.g. UK GDPR).
+- Deployment: client's own server (works offline), hybrid, or private cloud.
+- First scoping consultation is free; projects are quoted per phase after a written assessment.
+- Contact: contact.rxpulseai@gmail.com or the consultation form at https://rxpulse-ai.github.io/contact/
+
+## Pages
+- [Home](https://rxpulse-ai.github.io/): overview, manual vs AI pharmacy operations comparison, FAQ
+- [Solutions](https://rxpulse-ai.github.io/solutions/): stock interchange, expiry and forecasting AI, document reader, healthcare AI integration, connected care
+- [Industries](https://rxpulse-ai.github.io/industries/): hospitals, pharmacy chains, independent pharmacies, distributors, clinics, health-tech; Pakistan, US, UK, Middle East and worldwide
+- [Safety & Architecture](https://rxpulse-ai.github.io/architecture/): assess, connect, validate, deploy; data privacy; audit trails; pharmacist-in-the-loop
+- [About](https://rxpulse-ai.github.io/about/): founder background and principles
+- [Contact](https://rxpulse-ai.github.io/contact/): book a consultation

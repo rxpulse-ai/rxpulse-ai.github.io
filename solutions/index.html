@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pharmacy Inventory Automation & Expiry AI | RxPulse AI</title>
+<meta name="description" content="AI for pharmacy inventory: multi-branch stock transfers, FEFO expiry alerts, demand forecasting, invoice and prescription OCR, and refill reminders.">
+<link rel="canonical" href="https://rxpulse-ai.github.io/solutions/">
+<link rel="alternate" hreflang="en" href="https://rxpulse-ai.github.io/solutions/">
+<link rel="alternate" hreflang="x-default" href="https://rxpulse-ai.github.io/solutions/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="author" content="Aalia Nosheen">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="theme-color" content="#F8FAFC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RxPulse AI">
+<meta property="og:title" content="Pharmacy Inventory Automation & Expiry AI | RxPulse AI">
+<meta property="og:description" content="AI for pharmacy inventory: multi-branch stock transfers, FEFO expiry alerts, demand forecasting, invoice and prescription OCR, and refill reminders.">
+<meta property="og:url" content="https://rxpulse-ai.github.io/solutions/">
+<meta property="og:image" content="https://rxpulse-ai.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pharmacy Inventory Automation & Expiry AI | RxPulse AI">
+<meta name="twitter:description" content="AI for pharmacy inventory: multi-branch stock transfers, FEFO expiry alerts, demand forecasting, invoice and prescription OCR, and refill reminders.">
+<meta name="twitter:image" content="https://rxpulse-ai.github.io/og-image.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600..800&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://rxpulse-ai.github.io/#organization",
+      "name": "RxPulse AI",
+      "email": "contact.rxpulseai@gmail.com",
+      "url": "https://rxpulse-ai.github.io/",
+      "logo": "https://rxpulse-ai.github.io/favicon.svg",
+      "description": "RxPulse AI is a healthcare AI consultancy and pharmacy digitalization systems studio serving hospitals, pharmacy chains, community pharmacies, pharmaceutical distributors and health-tech companies in Pakistan, the United States, the United Kingdom, the Middle East and worldwide. It provides AI consulting, AI automation and AI integration: multi-store stock interchange, expiry control and demand forecasting, pharmacy document reading (OCR + LLM) and custom healthcare AI systems, built on clinical pharmacy operations experience.",
+      "knowsAbout": [
+        "Pharmacy inventory management",
+        "Multi-store stock transfer",
+        "FEFO (first-expiry, first-out)",
+        "Drug expiry management",
+        "Pharmaceutical demand forecasting",
+        "Optical character recognition",
+        "Large language models",
+        "Healthcare AI integration",
+        "Clinical pharmacy",
+        "Hospital pharmacy warehouse operations",
+        "AI consulting",
+        "AI automation",
+        "Healthcare automation",
+        "Pharmacy automation",
+        "Pharmacy management software"
+      ],
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Pakistan"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        },
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "Place",
+          "name": "Middle East"
+        },
+        {
+          "@type": "Place",
+          "name": "Worldwide (remote)"
+        }
+      ],
+      "foundingLocation": {
+        "@type": "Country",
+        "name": "Pakistan"
+      },
+      "founder": {
+        "@id": "https://rxpulse-ai.github.io/#founder"
+      },
+      "slogan": "See every shelf. Catch every expiry. Read every invoice.",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "contact.rxpulseai@gmail.com",
+        "areaServed": [
+          "PK",
+          "US",
+          "GB",
+          "AE",
+          "SA",
+          "QA"
+        ],
+        "availableLanguage": [
+          "English",
+          "Urdu"
+        ],
+        "url": "https://rxpulse-ai.github.io/contact/"
+      }
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://rxpulse-ai.github.io/#service",
+      "name": "RxPulse AI — Healthcare AI Consulting, Automation & Pharmacy Digitalization",
+      "url": "https://rxpulse-ai.github.io/",
+      "image": "https://rxpulse-ai.github.io/og-image.png",
+      "parentOrganization": {
+        "@id": "https://rxpulse-ai.github.io/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Pakistan"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        },
+        {
+          "@type": "Country",
+          "name": "United Kingdom"
+        },
+        {
+          "@type": "Place",
+          "name": "Middle East"
+        },
+        {
+          "@type": "Place",
+          "name": "Worldwide (remote)"
+        }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "PK"
+      },
+      "serviceType": [
+        "Multi-store pharmacy stock interchange system",
+        "Expiry control and demand forecasting AI",
+        "Pharmacy and medical document reader (OCR + LLM)",
+        "Custom AI integration for healthcare systems",
+        "Connected care and digital health portals",
+        "Healthcare AI consulting",
+        "AI automation for pharmacies"
+      ],
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Hospitals, pharmacy chains, community pharmacies, pharmaceutical distributors, clinics and health-tech companies"
+      },
+      "founder": {
+        "@id": "https://rxpulse-ai.github.io/#founder"
+      },
+      "priceRange": "Free scoping call; fixed quote per project",
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Pharmacy and healthcare AI services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Multi-store pharmacy stock interchange",
+              "url": "https://rxpulse-ai.github.io/solutions/#stock-interchange"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Expiry control and demand forecasting AI",
+              "url": "https://rxpulse-ai.github.io/solutions/#expiry-forecasting"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Pharmacy invoice and prescription reader (OCR + AI)",
+              "url": "https://rxpulse-ai.github.io/solutions/#document-reader"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Custom AI integration for healthcare systems",
+              "url": "https://rxpulse-ai.github.io/solutions/#healthcare-ai"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Connected care and digital health portals",
+              "url": "https://rxpulse-ai.github.io/solutions/#connected-care"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://rxpulse-ai.github.io/solutions/#webpage",
+      "url": "https://rxpulse-ai.github.io/solutions/",
+      "name": "Pharmacy Inventory Automation & Expiry AI | RxPulse AI",
+      "description": "AI for pharmacy inventory: multi-branch stock transfers, FEFO expiry alerts, demand forecasting, invoice and prescription OCR, and refill reminders.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://rxpulse-ai.github.io/#website",
+        "name": "RxPulse AI",
+        "url": "https://rxpulse-ai.github.io/"
+      },
+      "about": {
+        "@id": "https://rxpulse-ai.github.io/#organization"
+      },
+      "author": {
+        "@id": "https://rxpulse-ai.github.io/#founder"
+      },
+      "dateModified": "2026-12-03",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://rxpulse-ai.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Solutions",
+          "item": "https://rxpulse-ai.github.io/solutions/"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://rxpulse-ai.github.io/#founder",
+      "name": "Aalia Nosheen",
+      "jobTitle": "Clinical & Operations Pharmacist | Healthcare AI Builder",
+      "description": "Founder of RxPulse AI. Clinical and operations pharmacist, formerly Warehouse Principal Pharmacist at Shifa International Hospital, Islamabad, and Community Pharmacist in the Hepatitis Control Program at Pakistan Kidney & Liver Institute (PKLI), Lahore. Builds AI systems for pharmacy inventory, expiry control and document automation.",
+      "knowsAbout": [
+        "Clinical pharmacy",
+        "Hospital pharmacy warehouse management",
+        "Pharmacy inventory management",
+        "Drug expiry management",
+        "Public health programs",
+        "Python",
+        "Machine learning",
+        "AI automation"
+      ],
+      "worksFor": {
+        "@id": "https://rxpulse-ai.github.io/#organization"
+      },
+      "url": "https://rxpulse-ai.github.io/about/"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "RxPulse AI Multi-Store Stock Interchange System",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Pharmacy management",
+      "operatingSystem": "Web, Windows, Linux",
+      "description": "A multi-store stock interchange system gives every pharmacy branch and warehouse one shared, live view of stock. It compares surplus and shortage across sites for each medicine and batch, then drafts transfer notes automatically, so a fast-moving branch gets stock from a slow one instead of placing a new purchase order.",
+      "url": "https://rxpulse-ai.github.io/solutions/#stock-interchange",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free scoping consultation; project quoted after assessment"
+      },
+      "publisher": {
+        "@id": "https://rxpulse-ai.github.io/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "RxPulse AI Expiry Control & Demand Forecasting AI",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Pharmacy management",
+      "operatingSystem": "Web, Windows, Linux",
+      "description": "AI forecasting predicts how many units of each medicine will sell before each batch expires. Combining sales history, seasonality and shelf life, it flags batches at risk months in advance, enforces first-expiry, first-out picking, and lowers future orders for slow movers, so money is not locked in stock that will be destroyed.",
+      "url": "https://rxpulse-ai.github.io/solutions/#expiry-forecasting",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free scoping consultation; project quoted after assessment"
+      },
+      "publisher": {
+        "@id": "https://rxpulse-ai.github.io/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "RxPulse AI Intelligent Pharmacy & Medical Document Reader",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Pharmacy management",
+      "operatingSystem": "Web, Windows, Linux",
+      "description": "A pharmacy document reader converts photos, scans and PDFs of prescriptions, supplier invoices and stock sheets into structured data. Optical character recognition reads the text, a language model identifies fields such as drug, strength, batch, expiry and quantity, and anything below a confidence threshold is sent to a person to check.",
+      "url": "https://rxpulse-ai.github.io/solutions/#document-reader",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free scoping consultation; project quoted after assessment"
+      },
+      "publisher": {
+        "@id": "https://rxpulse-ai.github.io/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "RxPulse AI Custom AI Integration for Healthcare Systems",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Pharmacy management",
+      "operatingSystem": "Web, Windows, Linux",
+      "description": "Custom AI integration adds artificial intelligence to software a hospital, clinic or pharmacy already uses, rather than replacing it. RxPulse AI builds secure connectors to your systems, then adds assistants for triage, stock questions, report drafting or workflow automation, with every AI action logged and clinical outputs reviewed by a professional.",
+      "url": "https://rxpulse-ai.github.io/solutions/#healthcare-ai",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free scoping consultation; project quoted after assessment"
+      },
+      "publisher": {
+        "@id": "https://rxpulse-ai.github.io/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "RxPulse AI Connected Care & Digital Health Portals",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Pharmacy management",
+      "operatingSystem": "Web, Windows, Linux",
+      "description": "A connected care portal links what happens at the pharmacy counter with digital follow-up. It manages refill reminders, adherence check-ins, program enrolment and appointment follow-ups for patients, and gives pharmacists one view of who is due, overdue or lost to follow-up, using messaging channels patients already use.",
+      "url": "https://rxpulse-ai.github.io/solutions/#connected-care",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free scoping consultation; project quoted after assessment"
+      },
+      "publisher": {
+        "@id": "https://rxpulse-ai.github.io/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do you transfer stock between pharmacy branches?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Compare each branch's days of cover for every medicine, then move surplus from slow branches to branches about to run out, oldest expiry batch first. RxPulse AI drafts the transfer note automatically, a pharmacist approves it, and both branch balances update when the receiving pharmacy confirms the delivery."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is FEFO in pharmacy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "FEFO means first-expiry, first-out: the batch with the earliest expiry date is dispensed or sold first, whatever order it arrived in. It prevents medicines expiring at the back of the shelf. RxPulse AI applies FEFO automatically in pick lists, transfers and shelf prompts, and alerts staff when a batch is at risk."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can AI read handwritten prescriptions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Partly. Modern OCR combined with language models reads many handwritten prescriptions, but handwriting quality varies, so accuracy is never guaranteed. RxPulse AI scores every field for confidence, matches drug names against your formulary, and sends anything uncertain to a pharmacist. Printed invoices and stock sheets are read far more reliably."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can a clinic or hospital automate workflows with AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pick one repetitive, rule-based task, such as daily stock reports, form entry or answering routine staff questions. Connect AI to existing software through a read-only link first, test it beside staff, then automate with logging and human review. RxPulse AI follows this assess, connect, validate and deploy path for every integration."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do automated refill reminders work for pharmacies?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each dispensing record sets the date a patient's medicine will run out. The reminder engine messages the patient a few days earlier through a channel they agreed to, such as text message or email, and lists overdue patients for pharmacist follow-up. Patients can opt out at any time, and no clinical advice is automated."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../" aria-label="RxPulse AI home"><svg viewBox="0 0 34 34" aria-hidden="true" focusable="false"><rect width="34" height="34" rx="10" fill="#0F766E"/><path d="M5 18.5h6.5l2.2-6 3.6 11.5 3.2-9.5 1.8 4h6.7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>RxPulse <b>AI</b></span></a>
+    <nav class="nav-links" aria-label="Main">
+      <ul>
+<li><a href="../">Home</a></li>
+<li><a href="../solutions/" aria-current="page">Solutions</a></li>
+<li><a href="../industries/">Industries</a></li>
+<li><a href="../architecture/">Safety & Architecture</a></li>
+<li><a href="../about/">About</a></li>
+<li><a href="../contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary btn--sm nav-cta" href="../contact/">Book a consultation</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  </div>
+</header>
+<div class="drawer" id="mobile-menu" aria-hidden="true">
+  <div class="drawer__scrim"></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="Site menu">
+    <div class="drawer__top">
+      <a class="brand" href="../"><svg viewBox="0 0 34 34" aria-hidden="true" focusable="false"><rect width="34" height="34" rx="10" fill="#0F766E"/><path d="M5 18.5h6.5l2.2-6 3.6 11.5 3.2-9.5 1.8 4h6.7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>RxPulse <b>AI</b></span></a>
+      <button class="menu-btn" type="button" aria-label="Close menu" data-menu-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <nav aria-label="Mobile">
+      <ul>
+<li><a href="../">Home</a></li>
+<li><a href="../solutions/" aria-current="page">Solutions</a></li>
+<li><a href="../industries/">Industries</a></li>
+<li><a href="../architecture/">Safety & Architecture</a></li>
+<li><a href="../about/">About</a></li>
+<li><a href="../contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary" href="../contact/">Book a consultation</a>
+  </div>
+</div>
+<main id="main">
+<section class="page-hero">
+  <svg class="pulse-line pulse-line--small" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 50 H900 L918 50 L932 18 L950 74 L966 8 L984 60 L996 50 H1440"/>
+    <path class="glint" d="M0 50 H900 L918 50 L932 18 L950 74 L966 8 L984 60 L996 50 H1440"/>
+  </svg>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">Solutions</li></ol></nav>
+    <h1 class="title-reveal">Pharmacy inventory automation and AI solutions</h1>
+    <p class="lede lede-reveal">Five AI systems for the problems pharmacies lose money and time on: stock in the wrong branch, medicines expiring on the shelf, invoices typed by hand and patients lost to follow-up. See <a href="../industries/">which healthcare businesses use them</a>.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap sol-layout">
+    <nav class="sol-nav" aria-label="Solutions on this page">
+      <p>On this page</p>
+      <ul><li><a href="#stock-interchange">Multi-Store Stock Interchange System</a></li><li><a href="#expiry-forecasting">Expiry Control &amp; Demand Forecasting AI</a></li><li><a href="#document-reader">Intelligent Pharmacy &amp; Medical Document Reader</a></li><li><a href="#healthcare-ai">Custom AI Integration for Healthcare Systems</a></li><li><a href="#connected-care">Connected Care &amp; Digital Health Portals</a></li><li><a href="#compare">How we compare</a></li></ul>
+    </nav>
+    <div>
+      <article class="solution" id="stock-interchange" aria-labelledby="stock-interchange-t">
+        <span class="badge badge--ok solution__label">Inter-branch balancing</span>
+        <h2 id="stock-interchange-t">Multi-Store Stock Interchange System</h2>
+        <h3>What is a multi-store stock interchange system?</h3>
+        <p class="answer">A multi-store stock interchange system gives every pharmacy branch and warehouse one shared, live view of stock. It compares surplus and shortage across sites for each medicine and batch, then drafts transfer notes automatically, so a fast-moving branch gets stock from a slow one instead of placing a new purchase order.</p>
+        <ol class="flow" aria-label="Multi-Store Stock Interchange System data flow"><li>Branch POS / ERP</li><li>Sync service</li><li class="is-ai">Balancing engine</li><li class="is-human">Pharmacist approval</li><li>Transfer note + GRN</li></ol>
+        <div class="spec-grid"><div class="card"><h4 class="h3-sm">Capabilities</h4><ul><li>Real-time stock visibility across every branch and the central store</li><li>Days-of-cover and par-level comparison for each SKU and batch</li><li>Automatic transfer drafts that move the oldest expiry first</li><li>Transfer tracking from dispatch to receipt, with discrepancy flags</li></ul></div><div class="card"><h4 class="h3-sm">Built for</h4><ul><li>Pharmacy chains with 2 to 50 branches</li><li>Hospital main store and satellite pharmacies</li><li>Distributors supplying clinics and hospitals</li><li>Public health programs with regional warehouses</li></ul></div></div>
+        <h3 class="sol-q2">How do you transfer stock between pharmacy branches?</h3>
+        <p class="answer">Compare each branch's days of cover for every medicine, then move surplus from slow branches to branches about to run out, oldest expiry batch first. RxPulse AI drafts the transfer note automatically, a pharmacist approves it, and both branch balances update when the receiving pharmacy confirms the delivery.</p>
+        <p class="sol-link"><a href="../industries/#pharmacy-chains">Which businesses use stock interchange</a></p>
+      </article>
+      <article class="solution" id="expiry-forecasting" aria-labelledby="expiry-forecasting-t">
+        <span class="badge badge--ok solution__label">FEFO automation</span>
+        <h2 id="expiry-forecasting-t">Expiry Control &amp; Demand Forecasting AI</h2>
+        <h3>How does AI forecasting prevent expired and dead stock?</h3>
+        <p class="answer">AI forecasting predicts how many units of each medicine will sell before each batch expires. Combining sales history, seasonality and shelf life, it flags batches at risk months in advance, enforces first-expiry, first-out picking, and lowers future orders for slow movers, so money is not locked in stock that will be destroyed.</p>
+        <ol class="flow" aria-label="Expiry Control and Demand Forecasting AI data flow"><li>Sales history</li><li>Batch & expiry master</li><li class="is-ai">Forecast model</li><li class="is-ai">Risk alerts 180/90/30 days</li><li class="is-human">Pharmacist action</li></ol>
+        <div class="spec-grid"><div class="card"><h4 class="h3-sm">Capabilities</h4><ul><li>FEFO pick lists and shelf placement prompts</li><li>Shelf-life alerts at 180, 90 and 30 days</li><li>Dead-stock and slow-mover detection</li><li>Suggested order quantities with safety stock</li><li>Return-to-supplier windows tracked per contract</li></ul></div><div class="card"><h4 class="h3-sm">What you measure</h4><ul><li>Near-expiry stock value as a share of total stock</li><li>Write-off value per month and per branch</li><li>Stock-out days for essential medicines</li><li>Forecast error by category</li></ul></div></div>
+        <h3 class="sol-q2">What is FEFO in pharmacy?</h3>
+        <p class="answer">FEFO means first-expiry, first-out: the batch with the earliest expiry date is dispensed or sold first, whatever order it arrived in. It prevents medicines expiring at the back of the shelf. RxPulse AI applies FEFO automatically in pick lists, transfers and shelf prompts, and alerts staff when a batch is at risk.</p>
+        <p class="sol-link"><a href="../architecture/">How expiry AI connects to your existing software</a></p>
+      </article>
+      <article class="solution" id="document-reader" aria-labelledby="document-reader-t">
+        <span class="badge badge--ok solution__label">OCR + LLM extraction</span>
+        <h2 id="document-reader-t">Intelligent Pharmacy &amp; Medical Document Reader</h2>
+        <h3>What does a pharmacy document reader do?</h3>
+        <p class="answer">A pharmacy document reader converts photos, scans and PDFs of prescriptions, supplier invoices and stock sheets into structured data. Optical character recognition reads the text, a language model identifies fields such as drug, strength, batch, expiry and quantity, and anything below a confidence threshold is sent to a person to check.</p>
+        <ol class="flow" aria-label="Intelligent Pharmacy and Medical Document Reader data flow"><li>Scan / photo / PDF</li><li class="is-ai">OCR</li><li class="is-ai">LLM field extraction</li><li>Item-master matching</li><li class="is-human">Human check if low confidence</li></ol>
+        <div class="spec-grid"><div class="card"><h4 class="h3-sm">Documents handled</h4><ul><li>Supplier invoices and delivery challans</li><li>Handwritten and printed prescriptions</li><li>Stock count sheets and requisitions</li><li>Goods received notes and return forms</li></ul></div><div class="card"><h4 class="h3-sm">Safeguards</h4><ul><li>Per-field confidence scores, never a silent guess</li><li>Drug names matched to your own formulary</li><li>Look-alike, sound-alike drug warnings</li><li>Original image stored beside every extracted record</li></ul></div></div>
+        <h3 class="sol-q2">Can AI read handwritten prescriptions?</h3>
+        <p class="answer">Partly. Modern OCR combined with language models reads many handwritten prescriptions, but handwriting quality varies, so accuracy is never guaranteed. RxPulse AI scores every field for confidence, matches drug names against your formulary, and sends anything uncertain to a pharmacist. Printed invoices and stock sheets are read far more reliably.</p>
+        <p class="sol-link"><a href="../architecture/#loop-t">Read our pharmacist-in-the-loop safety rules</a></p>
+      </article>
+      <article class="solution" id="healthcare-ai" aria-labelledby="healthcare-ai-t">
+        <span class="badge badge--ok solution__label">API connectors</span>
+        <h2 id="healthcare-ai-t">Custom AI Integration for Healthcare Systems</h2>
+        <h3>What is custom AI integration for healthcare systems?</h3>
+        <p class="answer">Custom AI integration adds artificial intelligence to software a hospital, clinic or pharmacy already uses, rather than replacing it. RxPulse AI builds secure connectors to your systems, then adds assistants for triage, stock questions, report drafting or workflow automation, with every AI action logged and clinical outputs reviewed by a professional.</p>
+        <ol class="flow" aria-label="Custom AI Integration for Healthcare Systems data flow"><li>Your HIS / ERP / POS</li><li>Secure connector</li><li class="is-ai">AI assistant or automation</li><li class="is-human">Professional review</li><li>Audit log</li></ol>
+        <div class="spec-grid"><div class="card"><h4 class="h3-sm">Typical builds</h4><ul><li>Clinical triage and query assistants for staff</li><li>Automated daily stock and expiry reports</li><li>Formulary and protocol question answering</li><li>Excel and email workflows replaced by scripts</li></ul></div><div class="card"><h4 class="h3-sm">Integration methods</h4><ul><li>REST APIs and webhooks</li><li>Read-only database views</li><li>Scheduled CSV and Excel exports</li><li>On-premise models when data must stay local</li></ul></div></div>
+        <h3 class="sol-q2">How can a clinic or hospital automate workflows with AI?</h3>
+        <p class="answer">Pick one repetitive, rule-based task, such as daily stock reports, form entry or answering routine staff questions. Connect AI to existing software through a read-only link first, test it beside staff, then automate with logging and human review. RxPulse AI follows this assess, connect, validate and deploy path for every integration.</p>
+        <p class="sol-link"><a href="../architecture/">See the four-step integration process</a></p>
+      </article>
+      <article class="solution" id="connected-care" aria-labelledby="connected-care-t">
+        <span class="badge badge--ok solution__label">Patient touchpoints</span>
+        <h2 id="connected-care-t">Connected Care &amp; Digital Health Portals</h2>
+        <h3>What is a connected care portal for pharmacies?</h3>
+        <p class="answer">A connected care portal links what happens at the pharmacy counter with digital follow-up. It manages refill reminders, adherence check-ins, program enrolment and appointment follow-ups for patients, and gives pharmacists one view of who is due, overdue or lost to follow-up, using messaging channels patients already use.</p>
+        <ol class="flow" aria-label="Connected Care and Digital Health Portals data flow"><li>Dispensing record</li><li>Care schedule</li><li class="is-ai">Reminder engine</li><li>Patient message</li><li class="is-human">Pharmacist follow-up</li></ol>
+        <div class="spec-grid"><div class="card"><h4 class="h3-sm">Capabilities</h4><ul><li>Refill and adherence reminders</li><li>Chronic and program patient registers</li><li>Lost-to-follow-up tracking</li><li>Consent-based messaging with opt-out</li></ul></div><div class="card"><h4 class="h3-sm">Good fit for</h4><ul><li>Specialty and chronic-care pharmacy programs</li><li>Chronic disease clinics and pharmacies</li><li>Community pharmacies offering home delivery</li><li>Hospital outpatient pharmacies</li></ul></div></div>
+        <h3 class="sol-q2">How do automated refill reminders work for pharmacies?</h3>
+        <p class="answer">Each dispensing record sets the date a patient's medicine will run out. The reminder engine messages the patient a few days earlier through a channel they agreed to, such as text message or email, and lists overdue patients for pharmacist follow-up. Patients can opt out at any time, and no clinical advice is automated.</p>
+        <p class="sol-link"><a href="../contact/">Book a connected care consultation</a></p>
+      </article>
+      <section class="solution" id="compare" aria-labelledby="compare-t">
+        <h2 id="compare-t">How is RxPulse AI different from standard pharmacy software?</h2>
+        <p class="answer">Standard pharmacy software records what happened: sales, purchases and stock on hand. RxPulse AI adds what should happen next: which branch needs stock, which batch will expire unsold, which invoice line is wrong. It works alongside your existing system rather than replacing it, and keeps pharmacists approving every critical step.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Feature comparison across common approaches</caption>
+            <thead><tr><th scope="col">Capability</th><th scope="col">Spreadsheets</th><th scope="col">Typical POS / ERP</th><th scope="col">RxPulse AI</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Live multi-branch stock view</th><td>No</td><td>Sometimes</td><td class="yes">Yes, batch level</td></tr>
+              <tr><th scope="row">Automatic transfer suggestions</th><td>No</td><td>Rarely</td><td class="yes">Yes, FEFO-ordered</td></tr>
+              <tr><th scope="row">Expiry risk forecasting</th><td>Manual filters</td><td>Expiry date report</td><td class="yes">Sell-through prediction</td></tr>
+              <tr><th scope="row">Invoice and prescription reading</th><td>Typed by hand</td><td>Typed by hand</td><td class="yes">OCR + LLM with checks</td></tr>
+              <tr><th scope="row">Pharmacist approval workflow</th><td>No</td><td>Basic user roles</td><td class="yes">Built in, audited</td></tr>
+              <tr><th scope="row">Designed by a clinical pharmacist</th><td>Not applicable</td><td>Rarely</td><td class="yes">Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+<section class="section section--tight" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2 id="cta-title">Bring one stock problem. Leave with a working plan.</h2>
+        <p>A 45-minute scoping call with a pharmacist who has run hospital warehouses and community dispensing. You get a written assessment of where AI will and will not help.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--light" href="../contact/">Book a consultation</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="../"><svg viewBox="0 0 34 34" aria-hidden="true" focusable="false"><rect width="34" height="34" rx="10" fill="#0F766E"/><path d="M5 18.5h6.5l2.2-6 3.6 11.5 3.2-9.5 1.8 4h6.7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>RxPulse <b>AI</b></span></a>
+        <p>RxPulse AI is a pharmacist-led AI consultancy for pharmacies and healthcare businesses in Pakistan and worldwide. Founded by Aalia Nosheen, Clinical &amp; Operations Pharmacist | Healthcare AI Builder.</p>
+      </div>
+      <nav aria-labelledby="f-sol">
+        <h2 id="f-sol">Solutions</h2>
+        <ul>
+          <li><a href="../solutions/#stock-interchange">Multi-store stock interchange</a></li>
+          <li><a href="../solutions/#expiry-forecasting">Expiry control &amp; forecasting</a></li>
+          <li><a href="../solutions/#document-reader">Pharmacy document reader</a></li>
+          <li><a href="../solutions/#healthcare-ai">Healthcare AI integration</a></li>
+          <li><a href="../solutions/#connected-care">Connected care portals</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-co">
+        <h2 id="f-co">Company</h2>
+        <ul>
+          <li><a href="../industries/">Industries we serve</a></li>
+          <li><a href="../about/">About RxPulse AI</a></li>
+          <li><a href="../architecture/">Integration, privacy &amp; safety</a></li>
+          <li><a href="../contact/">Request a consultation</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:contact.rxpulseai@gmail.com">contact.rxpulseai@gmail.com</a></li>
+          <li><a href="../contact/">Send a consultation request</a></li>
+          <li class="muted">Serving Pakistan, the US, the UK, the Middle East and clients worldwide</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>&copy; <span data-year>2026</span> RxPulse AI. All rights reserved.</span>
+      <span>Updated <time datetime="2026-12-03">November 2026</time>. AI outputs shown are illustrative; clinical decisions stay with licensed professionals.</span>
+    </div>
+  </div>
+</footer>
+<script src="../main.js" defer></script>
+<script src="../chatbot.js" defer></script>
+</body>
+</html>

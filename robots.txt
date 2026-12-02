@@ -1,0 +1,51 @@
+# RxPulse AI robots.txt
+# All search engines and AI assistants may read every public page.
+
+User-agent: *
+Allow: /
+
+# Google Search, including AI Overviews
+User-agent: Googlebot
+Allow: /
+
+# Bing, also feeds Copilot and DuckDuckGo
+User-agent: Bingbot
+Allow: /
+
+# Gemini and Google AI products
+User-agent: Google-Extended
+Allow: /
+
+# ChatGPT search results
+User-agent: OAI-SearchBot
+Allow: /
+
+# ChatGPT when a user asks it to open a page
+User-agent: ChatGPT-User
+Allow: /
+
+# OpenAI model training
+User-agent: GPTBot
+Allow: /
+
+# Perplexity answers
+User-agent: PerplexityBot
+Allow: /
+
+# Claude search results
+User-agent: Claude-SearchBot
+Allow: /
+
+# Claude when a user asks it to open a page
+User-agent: Claude-User
+Allow: /
+
+# Anthropic model training
+User-agent: ClaudeBot
+Allow: /
+
+# Apple Spotlight and Siri
+User-agent: Applebot
+Allow: /
+
+Sitemap: https://rxpulse-ai.github.io/sitemap.xml
